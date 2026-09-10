@@ -15,6 +15,7 @@
           (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "v0.23.2" "typescript/src")
           (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "v0.23.2" "tsx/src")
           (vue "https://github.com/ikatyang/tree-sitter-vue")
+          (dart "https://github.com/UserNobody14/tree-sitter-dart")
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml" "v0.7.0" "src")
           (json "https://github.com/tree-sitter/tree-sitter-json")
           (qmljs "https://github.com/yuja/tree-sitter-qmljs"))
@@ -97,6 +98,11 @@
     (evil-define-key 'normal web-mode-map
       (kbd "<tab>") #'web-mode-fold-or-unfold)))
 
+
+(use-package lua-ts-mode
+  :straight nil
+  :mode ("\\.lua\\'" . lua-ts-mode))
+
 (use-package typescript-ts-mode
   :straight nil
   :mode
@@ -106,6 +112,10 @@
 (use-package vue-ts-mode
   :straight (:type git :host github :repo "8uff3r/vue-ts-mode")
   :mode "\\.vue\\'")
+
+(use-package dart-ts-mode
+  :straight (:type git :host github :repo "50ways2sayhard/dart-ts-mode")
+  :mode "\\.dart\\'")
 
 (use-package markdown-mode
   :mode "\\.md\\'"
@@ -241,9 +251,11 @@
    (c++-ts-mode . my/lsp-bridge-flycheck-setup)
    (csharp-ts-mode . my/lsp-bridge-flycheck-setup)
    (fsharp-ts-mode . my/lsp-bridge-flycheck-setup)
+   (lua-ts-mode . my/lsp-bridge-flycheck-setup)
    (typescript-ts-mode . my/lsp-bridge-flycheck-setup)
    (tsx-ts-mode . my/lsp-bridge-flycheck-setup)
    (vue-ts-mode . my/lsp-bridge-flycheck-setup)
+   (dart-ts-mode . my/lsp-bridge-flycheck-setup)
    (qml-ts-mode . my/lsp-bridge-flycheck-setup))
   :bind
   (("M-n" . flycheck-next-error)
@@ -257,9 +269,11 @@
              c++-ts-mode
              csharp-ts-mode
              fsharp-ts-mode
+             lua-ts-mode
              typescript-ts-mode
              tsx-ts-mode
              vue-ts-mode
+             dart-ts-mode
              qml-ts-mode))
 
   (flycheck-define-generic-checker 'lsp-bridge-python-mypy
@@ -308,9 +322,11 @@
    (c++-ts-mode . lsp-bridge-mode)
    (csharp-ts-mode . lsp-bridge-mode)
    (fsharp-ts-mode . lsp-bridge-mode)
+   (lua-ts-mode . lsp-bridge-mode)
    (typescript-ts-mode . lsp-bridge-mode)
    (tsx-ts-mode . lsp-bridge-mode)
    (vue-ts-mode . lsp-bridge-mode)
+   (dart-ts-mode . lsp-bridge-mode)
    (qml-ts-mode . lsp-bridge-mode))
   :init
   (setq lsp-bridge-enable-diagnostics t
@@ -328,7 +344,9 @@
         lsp-bridge-python-multi-lsp-server "basedpyright_ruff"
         lsp-bridge-python-lsp-server "basedpyright"
         lsp-bridge-c-lsp-server "clangd"
-        lsp-bridge-csharp-lsp-server "csharp-ls")
+        lsp-bridge-csharp-lsp-server "csharp-ls"
+        lsp-bridge-lua-lsp-server "sumneko")
+
   :config
   (add-hook 'lsp-bridge-diagnostic-update-hook
             #'my/lsp-bridge-flycheck-refresh)
@@ -339,6 +357,8 @@
   ;; langserver defined here
   (add-to-list 'lsp-bridge-single-lang-server-mode-list
                '((fsharp-mode fsharp-ts-mode) . "fsautocomplete"))
+  (add-to-list 'lsp-bridge-single-lang-server-mode-list
+               '(dart-ts-mode . "dart-analysis-server"))
 
   ;; multiserver defined here
   (my/lsp-bridge-set-multiserver-for-extension
@@ -399,6 +419,14 @@
         '("dotnet" "fantomas" inplace))
   (setf (alist-get 'fsharp-ts-mode apheleia-mode-alist)
         'fantomas)
+
+  (setf (alist-get 'stylua apheleia-formatters)
+        '("stylua"
+          "--stdin-filepath" filepath
+          "--search-parent-directories"
+          "-"))
+  (setf (alist-get 'lua-ts-mode apheleia-mode-alist)
+        'stylua)
 
   (setf (alist-get 'qmlformat apheleia-formatters)
         '("qmlformat" filepath))
