@@ -300,7 +300,7 @@
 
   (setq acm-icon-alist
         `(("function"  . ,(my/acm-icon "nf-md-function_variant" 'font-lock-constant-face))
-          ("method"    . ,(my/acm-icon "nf-cod-symbol_method" 'font-lock-function-constant-face))
+          ("method"    . ,(my/acm-icon "nf-cod-symbol_method" 'font-lock-constant-face))
           ("keyword"   . ,(my/acm-icon "nf-cod-key" 'font-lock-constant-face))
           ("module"    . ,(my/acm-icon "nf-md-package_variant_closed" 'font-lock-constant-face))
           ("package"   . ,(my/acm-icon "nf-cod-package" 'font-lock-constant-face))
