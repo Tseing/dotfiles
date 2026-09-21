@@ -10,3 +10,6 @@ dataclasses
 dataclass
 pylint
 mapi
+failwith
+printfn
+writeln
