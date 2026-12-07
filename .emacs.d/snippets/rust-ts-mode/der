@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: derive common
+# key: der
+# --
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]

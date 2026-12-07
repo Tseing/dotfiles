@@ -18,6 +18,10 @@
 !multiserver/
 !multiserver/**
 
+
+!snippets/
+!snippets/**
+
 !cspell/
 !cspell/user-dict.txt
 !cspell-mode-helper.mjs
