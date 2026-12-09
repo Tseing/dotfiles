@@ -386,8 +386,8 @@
       (kbd "C-j") #'acm-select-next
       (kbd "C-k") #'acm-select-prev
       (kbd "C-g") #'acm-hide
-      (kbd "<tab>") #'acm-complete
-      (kbd "TAB") #'acm-complete
+      ;; (kbd "<tab>") #'acm-complete
+      ;; (kbd "TAB") #'acm-complete
       (kbd "<return>") #'acm-complete
       (kbd "RET") #'acm-complete
       (kbd "M-j") #'acm-doc-scroll-up
