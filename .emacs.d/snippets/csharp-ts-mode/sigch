@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Godot Changed Signal
+# key: sigch
+# --
+[Signal]
+public delegate void ${1:Name}ChangedEventHandler(${2});$0

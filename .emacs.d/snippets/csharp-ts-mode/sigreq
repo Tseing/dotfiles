@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Godot Requested Signal
+# key: sigreq
+# --
+[Signal]
+public delegate void ${1:Name}RequestedEventHandler(${2});$0

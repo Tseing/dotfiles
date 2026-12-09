@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Godot Export
+# key: exp
+# --
+[Export]
+public ${1:Control} ${2:Name} { get; set; } = null!;$0

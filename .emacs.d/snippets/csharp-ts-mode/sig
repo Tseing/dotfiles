@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Godot Signal
+# key: sig
+# --
+[Signal]
+public delegate void ${1:Name}EventHandler(${2});$0
